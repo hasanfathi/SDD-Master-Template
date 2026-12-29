@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "last_reviewed": "2026-12-29",
+  "technologies": [
+    {
+      "id": "TECH-001",
+      "name": "Python (stdlib only for SDD tooling)",
+      "category": "tooling",
+      "version": ">=3.9",
+      "status": "approved",
+      "purpose": "Zero-dependency scripts/sdd.py CLI for status, validation, syncing generated Markdown, and agent resume.",
+      "license": "PSF-2.0",
+      "adr_refs": ["ADR-0002"],
+      "alternatives_rejected": ["Node.js script requiring package install", "Bash + jq + yq fragile parsing"],
+      "upgrade_policy": "Maintain compatibility with system Python 3.9+ across macOS, Linux, and CI runners.",
+      "owner": "platform-lead"
+    },
+    {
+      "id": "TECH-002",
+      "name": "JSON (Canonical Machine State)",
+      "category": "data",
+      "version": "RFC 8259",
+      "status": "approved",
+      "purpose": "Canonical structured storage for project state, work hierarchy (Phase/Epic/Story/AC/Task), and tech registry.",
+      "license": "Open Standard",
+      "adr_refs": ["ADR-0002"],
+      "alternatives_rejected": ["YAML (requires PyYAML and prone to indentation/coercion bugs)", "External SaaS issue tracker as sole source of truth"],
+      "upgrade_policy": "Versioned via schema_version field in each JSON document.",
+      "owner": "platform-lead"
+    },
+    {
+      "id": "TECH-003",
+      "name": "Markdown + Mermaid",
+      "category": "tooling",
+      "version": "GFM",
+      "status": "approved",
+      "purpose": "Human-readable specs, ADRs, C4 diagrams, sequence flows, runbooks, and auto-generated dashboards.",
+      "license": "Open Standard",
+      "adr_refs": ["ADR-0001"],
+      "alternatives_rejected": ["Binary wiki/Confluence docs outside version control", "Proprietary diagram files"],
+      "upgrade_policy": "Standard GitHub-Flavored Markdown; render Mermaid in GitHub/IDE previewers.",
+      "owner": "platform-lead"
+    },
+    {
+      "id": "TECH-004",
+      "name": "GitHub Actions",
+      "category": "cicd",
+      "version": "v4 actions",
+      "status": "approved",
+      "purpose": "Automated SDD gate validation, STATUS.md freshness checks, and future build/test/security CI pipelines.",
+      "license": "Service / YAML",
+      "adr_refs": ["ADR-0001"],
+      "alternatives_rejected": ["Manual pre-merge checklists only"],
+      "upgrade_policy": "Pin third-party actions to major version or commit SHA before production.",
+      "owner": "devops-lead"
+    },
+    {
+      "id": "TECH-005",
+      "name": "AGENTS.md + Thin Tool Adapters",
+      "category": "ai-agent",
+      "version": "1.0",
+      "status": "approved",
+      "purpose": "Vendor-neutral AI agent onboarding contract shared by Antigravity, Claude Code, Copilot, Cursor, and Codex.",
+      "license": "Open Convention",
+      "adr_refs": ["ADR-0001"],
+      "alternatives_rejected": ["Duplicated full rules inside CLAUDE.md, .cursorrules, and copilot-instructions.md"],
+      "upgrade_policy": "Update only AGENTS.md and docs/00-governance/AGENT_PROTOCOL.md; keep adapters as minimal pointers.",
+      "owner": "platform-lead"
+    },
+    {
+      "id": "TECH-006",
+      "name": "TBD — Primary Application Runtime & Framework",
+      "category": "framework",
+      "version": "TBD",
+      "status": "trial",
+      "purpose": "Placeholder to be replaced during Phase 3 (Gate G1) once product requirements and deployment target are confirmed.",
+      "license": "TBD",
+      "adr_refs": [],
+      "alternatives_rejected": [],
+      "upgrade_policy": "Replace with pinned approved version and accepted ADR before PH-07.",
+      "owner": "tech-lead"
+    },
+    {
+      "id": "TECH-007",
+      "name": "TBD — Primary Database / Storage Engine",
+      "category": "data",
+      "version": "TBD",
+      "status": "trial",
+      "purpose": "Placeholder to be replaced during Phase 3 (Gate G1) based on consistency, query, and scale requirements.",
+      "license": "TBD",
+      "adr_refs": [],
+      "alternatives_rejected": [],
+      "upgrade_policy": "Replace with pinned approved version and accepted ADR before PH-07.",
+      "owner": "tech-lead"
+    },
+    {
+      "id": "TECH-008",
+      "name": "OpenTelemetry (Target Observability Standard)",
+      "category": "observability",
+      "version": "TBD",
+      "status": "trial",
+      "purpose": "Vendor-neutral metrics, structured logs, and distributed tracing standard for production services.",
+      "license": "Apache-2.0",
+      "adr_refs": [],
+      "alternatives_rejected": ["Proprietary vendor-locked SDKs in domain code"],
+      "upgrade_policy": "Finalize exporter/backend choice in Phase 3/5.",
+      "owner": "sre-lead"
+    }
+  ]
+}

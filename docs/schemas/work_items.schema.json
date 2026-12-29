@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SDD Work Hierarchy Schema (reference contract)",
+  "description": "Documents canonical fields and allowed status enums for work/phases.json, work/epics.json, work/stories.json, and work/tasks.json. Validated at runtime by scripts/sdd.py.",
+  "type": "object",
+  "$defs": {
+    "phase_status": {
+      "type": "string",
+      "enum": ["not_started", "in_progress", "blocked", "done"]
+    },
+    "epic_status": {
+      "type": "string",
+      "enum": ["not_started", "in_progress", "blocked", "done", "cancelled"]
+    },
+    "story_status": {
+      "type": "string",
+      "enum": ["todo", "in_progress", "blocked", "in_review", "done", "cancelled"]
+    },
+    "ac_status": {
+      "type": "string",
+      "enum": ["pending", "in_progress", "pass", "fail", "waived"]
+    },
+    "task_status": {
+      "type": "string",
+      "enum": ["todo", "in_progress", "blocked", "in_review", "done", "cancelled"]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2", "P3"]
+    }
+  }
+}

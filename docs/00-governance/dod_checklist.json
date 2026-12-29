@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0.0",
+  "levels": {
+    "phase": {
+      "title": "Phase / Gate (PH-* / G0-G7) Definition of Done",
+      "items": [
+        { "id": "DOD-PH-01", "text": "All child EPIC-* items are done or cancelled", "enforcement": "auto" },
+        { "id": "DOD-PH-02", "text": "Every exit criterion in work/phases.json has verifiable evidence", "enforcement": "manual" },
+        { "id": "DOD-PH-03", "text": "Phase blockers are resolved or explicitly deferred with owner/risk", "enforcement": "manual" },
+        { "id": "DOD-PH-04", "text": "state/project_state.json, state/HANDOFF.md, and STATUS.md are synced", "enforcement": "auto" }
+      ]
+    },
+    "epic": {
+      "title": "Epic (EPIC-*) Definition of Done",
+      "items": [
+        { "id": "DOD-EP-01", "text": "All child US-* stories are done or cancelled", "enforcement": "auto" },
+        { "id": "DOD-EP-02", "text": "Linked REQ-* statuses updated in docs/01-product/REQUIREMENTS.md", "enforcement": "manual" },
+        { "id": "DOD-EP-03", "text": "Architecture docs, ADRs, and runbooks reflect the completed epic", "enforcement": "manual" }
+      ]
+    },
+    "story": {
+      "title": "User Story (US-*) Definition of Done",
+      "items": [
+        { "id": "DOD-US-01", "text": "100% of AC-* items are pass or validly waived (with reason + approver)", "enforcement": "auto" },
+        { "id": "DOD-US-02", "text": "All child TASK-* items are done or cancelled", "enforcement": "auto" },
+        { "id": "DOD-US-03", "text": "Test references recorded in TEST_MATRIX.md / test_ref where applicable", "enforcement": "manual" },
+        { "id": "DOD-US-04", "text": "Behavior matches linked SPEC-* with zero undocumented drift", "enforcement": "manual" }
+      ]
+    },
+    "ac": {
+      "title": "Acceptance Criterion (AC-*) Definition of Done",
+      "items": [
+        { "id": "DOD-AC-01", "text": "Verified via automated test (preferred) or reproducible manual proof", "enforcement": "manual" },
+        { "id": "DOD-AC-02", "text": "If waived: waiver_reason and waived_by populated explicitly", "enforcement": "auto" }
+      ]
+    },
+    "task": {
+      "title": "Task (TASK-*) Definition of Done",
+      "items": [
+        { "id": "DOD-TK-01", "text": "All depends_on tasks are done and blockers list is empty", "enforcement": "auto" },
+        { "id": "DOD-TK-02", "text": "All referenced SPEC-* paths and ADR-* IDs exist", "enforcement": "auto" },
+        { "id": "DOD-TK-03", "text": "Matches linked SPEC-*, accepted ADR-*, and docs/03-patterns-principles/", "enforcement": "manual" },
+        { "id": "DOD-TK-04", "text": "Uses only approved techs from docs/05-tech-stack/tech_stack.json", "enforcement": "manual" },
+        { "id": "DOD-TK-05", "text": "Tests cover happy path, boundary cases, and failure paths", "enforcement": "manual" },
+        { "id": "DOD-TK-06", "text": "Security checked (validation, AuthZ, zero secrets/PII in code/logs)", "enforcement": "manual" },
+        { "id": "DOD-TK-07", "text": "Errors follow ERROR_TAXONOMY.md; observability updated if runtime changed", "enforcement": "manual" },
+        { "id": "DOD-TK-08", "text": "dod_verified=true and updated_at refreshed in work/tasks.json", "enforcement": "auto" },
+        { "id": "DOD-TK-09", "text": "make verify (sync + validate + sync --check + tests) passes", "enforcement": "auto" }
+      ]
+    },
+    "spec": {
+      "title": "Technical Spec (SPEC-*) Definition of Done (Approved)",
+      "items": [
+        { "id": "DOD-SP-01", "text": "Traces to REQ-*, EPIC-*, US-*, AC-*, and ADR-*", "enforcement": "manual" },
+        { "id": "DOD-SP-02", "text": "Goals and explicit Non-Goals documented", "enforcement": "manual" },
+        { "id": "DOD-SP-03", "text": "Happy, boundary, and failure scenarios explicitly specified", "enforcement": "manual" },
+        { "id": "DOD-SP-04", "text": "API/event/DB contracts, error codes, timeouts, and idempotency defined", "enforcement": "manual" },
+        { "id": "DOD-SP-05", "text": "NFRs, security/privacy, and observability defined", "enforcement": "manual" },
+        { "id": "DOD-SP-06", "text": "Rollout, expand-and-contract migration, and rollback steps defined", "enforcement": "manual" },
+        { "id": "DOD-SP-07", "text": "Verification plan maps each AC-* to test layers", "enforcement": "manual" }
+      ]
+    },
+    "adr": {
+      "title": "Architecture Decision Record (ADR-*) Definition of Done (Accepted)",
+      "items": [
+        { "id": "DOD-AD-01", "text": "Follows ADR_TEMPLATE.md with ID, date, status, and owner", "enforcement": "auto" },
+        { "id": "DOD-AD-02", "text": "Context and decision drivers clearly stated", "enforcement": "manual" },
+        { "id": "DOD-AD-03", "text": "At least 2 realistic options compared with pros/cons", "enforcement": "manual" },
+        { "id": "DOD-AD-04", "text": "Decision and negative tradeoffs/mitigations stated clearly", "enforcement": "manual" },
+        { "id": "DOD-AD-05", "text": "tech_stack.json and docs/04-adr/README.md updated if tech changed", "enforcement": "auto" }
+      ]
+    },
+    "bugfix": {
+      "title": "Bugfix / Hotfix Definition of Done",
+      "items": [
+        { "id": "DOD-BF-01", "text": "Root cause identified and documented", "enforcement": "manual" },
+        { "id": "DOD-BF-02", "text": "Regression test reproduces bug before fix and passes after", "enforcement": "manual" },
+        { "id": "DOD-BF-03", "text": "Minimal diff strictly scoped to the defect", "enforcement": "manual" },
+        { "id": "DOD-BF-04", "text": "Specs/runbooks updated if behavior or mitigation changed", "enforcement": "manual" },
+        { "id": "DOD-BF-05", "text": "SEV-1/SEV-2 includes blameless postmortem + preventive TASK-*", "enforcement": "manual" }
+      ]
+    },
+    "pr": {
+      "title": "Pull Request Definition of Done",
+      "items": [
+        { "id": "DOD-PR-01", "text": "Traceability IDs linked (PH/EPIC/US/AC/TASK/SPEC/ADR)", "enforcement": "manual" },
+        { "id": "DOD-PR-02", "text": "CI green (lint, types, tests, security, validate, sync --check)", "enforcement": "auto" },
+        { "id": "DOD-PR-03", "text": "Reviewed for minimalism, pattern fidelity, and zero spec drift", "enforcement": "manual" },
+        { "id": "DOD-PR-04", "text": "Migration and rollback impact documented", "enforcement": "manual" },
+        { "id": "DOD-PR-05", "text": "Session handoff state checkpointed if milestone changed", "enforcement": "manual" }
+      ]
+    },
+    "release": {
+      "title": "Production Release (Gate G7) Definition of Done",
+      "items": [
+        { "id": "DOD-RL-01", "text": "Gate G6 test matrix green; zero Critical/High open bugs or CVEs", "enforcement": "manual" },
+        { "id": "DOD-RL-02", "text": "Feature flags / canary plan and rollback rehearsed", "enforcement": "manual" },
+        { "id": "DOD-RL-03", "text": "OTel logs, metrics, traces, dashboards, and alerts live and routed", "enforcement": "manual" },
+        { "id": "DOD-RL-04", "text": "RB-* runbooks linked to paging alerts and DR restore drill passed", "enforcement": "manual" },
+        { "id": "DOD-RL-05", "text": "PRODUCTION_READINESS_CHECKLIST.md 100% signed off", "enforcement": "manual" },
+        { "id": "DOD-RL-06", "text": "Post-launch review scheduled and error budget active", "enforcement": "manual" }
+      ]
+    },
+    "plan": {
+      "title": "Pre-Development Delivery Plan (PLAN-*) Definition of Done",
+      "items": [
+        { "id": "DOD-PL-01", "text": "Objective, included scope, and explicitly deferred scope documented", "enforcement": "manual" },
+        { "id": "DOD-PL-02", "text": "Milestones sequenced with clear dependencies and exit evidence", "enforcement": "manual" },
+        { "id": "DOD-PL-03", "text": "All included US-* have dossiers (where non-trivial) and linked SCN-* scenarios", "enforcement": "auto" },
+        { "id": "DOD-PL-04", "text": "Risks, contingencies, rollback plan, and open questions assigned owners", "enforcement": "manual" },
+        { "id": "DOD-PL-05", "text": "docs/01-product/planning/INDEX.md synced cleanly", "enforcement": "auto" }
+      ]
+    },
+    "scenario": {
+      "title": "Behavioral Scenario (SCN-*) Definition of Done",
+      "items": [
+        { "id": "DOD-SC-01", "text": "Traces to valid US-*, AC-*, and scenario type (happy/edge/failure/security)", "enforcement": "auto" },
+        { "id": "DOD-SC-02", "text": "Actors, fixtures, preconditions, and Gherkin flow clearly specified", "enforcement": "manual" },
+        { "id": "DOD-SC-03", "text": "Input/variation table covers valid, boundary, invalid, and abuse cases", "enforcement": "manual" },
+        { "id": "DOD-SC-04", "text": "Side effects (DB/events/logs/metrics) and recovery/idempotency defined", "enforcement": "manual" },
+        { "id": "DOD-SC-05", "text": "Target automation layer and planned test path assigned", "enforcement": "manual" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "name": "SampleEmbededAIAgent",
+    "slug": "sample-embedded-ai-agent",
+    "summary": "Agent-portable, Spec-Driven Development (SDD) repository scaffolded for full 0-to-100 production engineering. Product specification pending Phase 1 Discovery.",
+    "stage": "bootstrap",
+    "repository_mode": "sdd-template-and-project"
+  },
+  "current": {
+    "phase_id": "PH-02",
+    "gate_id": "G0",
+    "epic_id": "EPIC-002",
+    "story_id": "US-004",
+    "task_id": "TASK-006",
+    "focus": "SDD v1.0 master template complete (PH-01 DONE). Run 'sdd.py init' to launch any project."
+  },
+  "last_session": {
+    "timestamp": "2026-12-29T20:47:42+03:30",
+    "agent": "Antigravity (Gemini Helium High)",
+    "summary": "Wrote comprehensive README.md covering overview, quick start, repo structure, traceability/gates, cross-agent continuity, full CLI reference, 9 workflows, 12-level DoD, domain packs, and CI gates.",
+    "verification": "python3 scripts/sdd.py sync && python3 scripts/sdd.py validate"
+  },
+  "blockers": [
+    {
+      "id": "BLK-001",
+      "title": "Project domain, target users, and final tech stack not yet defined",
+      "severity": "medium",
+      "owner": "project-owner",
+      "unblock_action": "Share product goals, constraints, target platform, and preferred technologies to populate docs/01-product/ and docs/05-tech-stack/tech_stack.json."
+    }
+  ],
+  "next_actions": [
+    "Review and customize docs/01-product/PRD_TEMPLATE.md and REQUIREMENTS.md (REQ-*) for the actual product.",
+    "Lock target platform, language, runtime, database, and infra decisions in docs/05-tech-stack/tech_stack.json and record corresponding ADRs in docs/04-adr/.",
+    "Complete Gate G0 (Discovery & Framing) exit criteria before moving into architecture & contract specs."
+  ],
+  "key_commands": {
+    "resume": "python3 scripts/sdd.py resume",
+    "status": "python3 scripts/sdd.py status",
+    "next": "python3 scripts/sdd.py next",
+    "validate": "python3 scripts/sdd.py validate",
+    "sync": "python3 scripts/sdd.py sync",
+    "test": "python3 -m unittest discover -s tests -q"
+  }
+}

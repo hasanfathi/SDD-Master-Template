@@ -1,0 +1,13 @@
+---
+description: Canonical Spec-Driven Development (SDD) operating rules and agent handoff protocol
+globs:
+alwaysApply: true
+---
+
+This repository uses an agent-agnostic Spec-Driven Development (SDD) environment.
+Read and follow `AGENTS.md` as the single source of truth.
+
+1. Start every session by running `python3 scripts/sdd.py resume` and reading `state/HANDOFF.md` + `state/project_state.json`.
+2. Edit canonical JSON state (`work/*.json`, `state/project_state.json`, `docs/05-tech-stack/tech_stack.json`), never auto-generated Markdown (`STATUS.md`, `TRACEABILITY.md`, `docs/05-tech-stack/TECH_STACK.md`, `docs/04-adr/README.md`, `docs/01-product/planning/INDEX.md`, `docs/06-specs-contracts/INDEX.md`).
+3. Follow `docs/03-patterns-principles/`, accepted ADRs in `docs/04-adr/`, and approved techs in `docs/05-tech-stack/tech_stack.json`.
+4. Before finishing, update `state/HANDOFF.md`, `state/project_state.json`, `state/SESSION_LOG.md`, and run `python3 scripts/sdd.py sync && python3 scripts/sdd.py validate`.

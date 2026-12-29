@@ -1,0 +1,11 @@
+# Replace placeholder handles with real GitHub teams/usernames when starting a project.
+*                                   @project-owner
+/docs/00-governance/                @platform-lead
+/docs/04-adr/                       @tech-lead
+/docs/05-tech-stack/                @tech-lead
+/docs/07-security-compliance/       @security-lead
+/docs/09-delivery-cicd/             @devops-lead
+/docs/10-operations-sre/            @sre-lead
+/.github/workflows/                 @devops-lead
+/src/backend/                       @tech-lead
+/src/frontend/                      @tech-lead

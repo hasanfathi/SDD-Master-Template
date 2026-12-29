@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "epics": [
+    {
+      "id": "EPIC-001",
+      "phase_id": "PH-01",
+      "title": "Agent-Portable SDD Environment Setup",
+      "status": "done",
+      "priority": "P0",
+      "owner": "platform-lead",
+      "summary": "Build the canonical, zero-dependency, AI-agent-agnostic SDD foundation covering handoff state, work hierarchy, patterns/principles, ADRs, tech registry, lifecycle docs, and automated validation.",
+      "req_refs": []
+    },
+    {
+      "id": "EPIC-002",
+      "phase_id": "PH-02",
+      "title": "Product Vision, PRD & Requirements Baseline",
+      "status": "in_progress",
+      "priority": "P0",
+      "owner": "project-owner",
+      "summary": "Capture the actual product concept, target users, measurable KPIs, scope/non-goals, prioritized requirements, and risk register.",
+      "req_refs": []
+    },
+    {
+      "id": "EPIC-003",
+      "phase_id": "PH-03",
+      "title": "System Architecture, Patterns & ADRs",
+      "status": "not_started",
+      "priority": "P0",
+      "owner": "tech-lead",
+      "summary": "Design the system architecture (C4, flows, FMEA), select approved technologies, and document architectural decisions as ADRs.",
+      "req_refs": []
+    },
+    {
+      "id": "EPIC-004",
+      "phase_id": "PH-04",
+      "title": "Feature Specs & Machine-Readable Contracts",
+      "status": "not_started",
+      "priority": "P0",
+      "owner": "tech-lead",
+      "summary": "Write SPEC-* documents, API/event/DB contracts, migration strategy, and error taxonomy covering all Must-have requirements.",
+      "req_refs": []
+    },
+    {
+      "id": "EPIC-005",
+      "phase_id": "PH-05",
+      "title": "Threat Model, Security & Compliance",
+      "status": "not_started",
+      "priority": "P0",
+      "owner": "security-lead",
+      "summary": "Complete STRIDE threat modeling, AuthN/AuthZ rules, secrets management, privacy/PII classification, and compliance checks.",
+      "req_refs": []
+    },
+    {
+      "id": "EPIC-006",
+      "phase_id": "PH-06",
+      "title": "CI/CD, IaC & Delivery Pipeline",
+      "status": "not_started",
+      "priority": "P1",
+      "owner": "devops-lead",
+      "summary": "Implement reproducible builds, automated quality/security gates, IaC, environment parity, feature flags, and safe rollback flows.",
+      "req_refs": []
+    },
+    {
+      "id": "EPIC-007",
+      "phase_id": "PH-07",
+      "title": "Core System Implementation",
+      "status": "not_started",
+      "priority": "P0",
+      "owner": "engineering",
+      "summary": "Deliver production code in atomic vertical slices mapped strictly to approved specs, ADRs, patterns, and acceptance criteria.",
+      "req_refs": []
+    },
+    {
+      "id": "EPIC-008",
+      "phase_id": "PH-08",
+      "title": "End-to-End Verification & Quality Gates",
+      "status": "not_started",
+      "priority": "P0",
+      "owner": "qa-lead",
+      "summary": "Execute automated unit, contract, integration, E2E, load, and security test suites and sign off all MVP acceptance criteria.",
+      "req_refs": []
+    },
+    {
+      "id": "EPIC-009",
+      "phase_id": "PH-09",
+      "title": "Observability, Runbooks & Production Go-Live",
+      "status": "not_started",
+      "priority": "P0",
+      "owner": "sre-lead",
+      "summary": "Roll out production monitoring, SLO alerting, tested runbooks, DR restore verification, staged launch, and post-launch review.",
+      "req_refs": []
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Standard Async Event Envelope",
+  "description": "Canonical async event wrapper matching docs/06-specs-contracts/CONTRACT_STANDARDS.md.",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "occurred_at",
+    "trace_id",
+    "producer",
+    "schema_version",
+    "data"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "format": "uuid" },
+    "event_type": { "type": "string", "pattern": "^[a-z0-9]+\\.[a-z0-9_]+\\.[a-z0-9_]+\\.v[0-9]+$" },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "trace_id": { "type": "string", "minLength": 16 },
+    "producer": { "type": "string", "minLength": 1 },
+    "schema_version": { "type": "string" },
+    "data": { "type": "object" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0.0",
+  "phases": [
+    {
+      "id": "PH-01",
+      "order": 1,
+      "gate": "BOOT",
+      "name": "SDD Foundation & Environment",
+      "status": "done",
+      "owner": "platform-lead",
+      "objective": "Establish an agent-portable Spec-Driven Development environment with canonical state, hierarchical tracking, patterns/principles, ADRs, tech registry, and automated validation.",
+      "exit_criteria": [
+        "Canonical AGENTS.md plus thin adapters for Claude, Copilot, and Cursor exist.",
+        "Hierarchical JSON work tracking (Phase -> Epic -> Story -> AC -> Task) validates with zero errors.",
+        "Auto-generated STATUS.md and TECH_STACK.md sync cleanly via scripts/sdd.py.",
+        "Unit tests for scripts/sdd.py pass."
+      ],
+      "deliverables": [
+        "AGENTS.md",
+        "state/",
+        "work/",
+        "docs/00-governance/",
+        "docs/03-patterns-principles/",
+        "docs/04-adr/",
+        "docs/05-tech-stack/",
+        "scripts/sdd.py",
+        "tests/test_sdd.py"
+      ]
+    },
+    {
+      "id": "PH-02",
+      "order": 2,
+      "gate": "G0",
+      "name": "Discovery & Product Framing",
+      "status": "in_progress",
+      "owner": "project-owner",
+      "objective": "Define the problem, target users, measurable KPIs, explicit non-goals, prioritized REQ-* catalog, and initial risk register.",
+      "exit_criteria": [
+        "Completed PRD signed off with scope, non-goals, and success metrics.",
+        "All Must-have requirements assigned stable REQ-* IDs.",
+        "Initial technical/product risks recorded in RISK_REGISTER.md."
+      ],
+      "deliverables": [
+        "docs/01-product/PRD_TEMPLATE.md",
+        "docs/01-product/REQUIREMENTS.md",
+        "docs/01-product/RISK_REGISTER.md"
+      ]
+    },
+    {
+      "id": "PH-03",
+      "order": 3,
+      "gate": "G1",
+      "name": "System Architecture & Decisions",
+      "status": "not_started",
+      "owner": "tech-lead",
+      "objective": "Produce C4 context/container/component diagrams, control/data flows, failure-mode analysis, final tech stack selections, and accepted ADRs.",
+      "exit_criteria": [
+        "C4 diagrams and trust boundaries reviewed.",
+        "Key architectural tradeoffs captured as accepted ADRs.",
+        "Approved runtime/framework/data dependencies recorded in tech_stack.json.",
+        "FMEA completed for all external dependencies."
+      ],
+      "deliverables": [
+        "docs/02-architecture/",
+        "docs/04-adr/",
+        "docs/05-tech-stack/tech_stack.json"
+      ]
+    },
+    {
+      "id": "PH-04",
+      "order": 4,
+      "gate": "G2",
+      "name": "Technical Specs & Contracts",
+      "status": "not_started",
+      "owner": "tech-lead",
+      "objective": "Author detailed feature specifications (SPEC-*), machine-readable API/event/data schemas, migration plans, and standard error taxonomy.",
+      "exit_criteria": [
+        "Every Must-have REQ-* maps to at least one SPEC-*.",
+        "Contracts (OpenAPI/AsyncAPI/Proto/JSON Schema/DB schema) lint and validate clean.",
+        "Versioning, compatibility, and idempotency rules defined."
+      ],
+      "deliverables": [
+        "docs/06-specs-contracts/"
+      ]
+    },
+    {
+      "id": "PH-05",
+      "order": 5,
+      "gate": "G3",
+      "name": "Security, Privacy & NFR Design",
+      "status": "not_started",
+      "owner": "security-lead",
+      "objective": "Complete STRIDE threat model, AuthN/AuthZ model, secrets lifecycle, data classification, compliance checklist, and latency/throughput/availability budgets.",
+      "exit_criteria": [
+        "STRIDE threats identified with concrete mitigations and owners.",
+        "AuthN/AuthZ and secret management rules specified.",
+        "SLOs, capacity targets, and cost guardrails agreed."
+      ],
+      "deliverables": [
+        "docs/07-security-compliance/",
+        "docs/10-operations-sre/SLOS_AND_OBSERVABILITY.md"
+      ]
+    },
+    {
+      "id": "PH-06",
+      "order": 6,
+      "gate": "G4",
+      "name": "Implementation Planning & Delivery Setup",
+      "status": "not_started",
+      "owner": "tech-lead",
+      "objective": "Break specs into atomic vertical-slice tasks, define test matrix, and establish reproducible CI/CD, IaC, environments, feature flags, and rollback mechanisms.",
+      "exit_criteria": [
+        "Every MVP User Story has atomic TASK-* slices and linked TEST-* targets.",
+        "CI pipeline enforces lint, typecheck, tests, security scans, and SDD validation.",
+        "Dev/staging/production environments and rollback plan documented."
+      ],
+      "deliverables": [
+        "work/stories.json",
+        "work/tasks.json",
+        "docs/08-testing-quality/",
+        "docs/09-delivery-cicd/"
+      ]
+    },
+    {
+      "id": "PH-07",
+      "order": 7,
+      "gate": "G5",
+      "name": "Engineering Implementation",
+      "status": "not_started",
+      "owner": "engineering",
+      "objective": "Implement MVP and release slices strictly against approved specs, ADRs, patterns, and approved tech stack.",
+      "exit_criteria": [
+        "All planned MVP TASK-* items are done.",
+        "Unit and contract tests pass for every implemented slice.",
+        "No undocumented spec drift or unapproved dependencies."
+      ],
+      "deliverables": [
+        "src/",
+        "tests/"
+      ]
+    },
+    {
+      "id": "PH-08",
+      "order": 8,
+      "gate": "G6",
+      "name": "Verification & Quality Gates",
+      "status": "not_started",
+      "owner": "qa-lead",
+      "objective": "Verify end-to-end behavior, acceptance criteria, performance/load budgets, security posture, and chaos/recovery behavior.",
+      "exit_criteria": [
+        "100% of MVP AC-* items are pass (or explicitly waived with sign-off).",
+        "Integration, E2E, load, and security scans pass release thresholds.",
+        "Zero open Critical/High defects."
+      ],
+      "deliverables": [
+        "docs/08-testing-quality/TEST_MATRIX.md"
+      ]
+    },
+    {
+      "id": "PH-09",
+      "order": 9,
+      "gate": "G7",
+      "name": "Production Launch & SRE Operations",
+      "status": "not_started",
+      "owner": "sre-lead",
+      "objective": "Deploy to production with SLO dashboards, alerts, tested runbooks, verified backups/DR, staged rollout, and post-launch review.",
+      "exit_criteria": [
+        "PRODUCTION_READINESS_CHECKLIST.md is 100% signed off.",
+        "OTel telemetry, dashboards, and paging alerts verified live.",
+        "Backup/restore and rollback drills completed.",
+        "Post-launch review scheduled and error budget tracking active."
+      ],
+      "deliverables": [
+        "docs/10-operations-sre/"
+      ]
+    }
+  ]
+}

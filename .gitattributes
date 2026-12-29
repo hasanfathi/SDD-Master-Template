@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+Makefile text eol=lf
+
+# Auto-generated files: resolve merge conflicts by running `python3 scripts/sdd.py sync`
+STATUS.md linguist-generated=true
+TRACEABILITY.md linguist-generated=true
+docs/04-adr/README.md linguist-generated=true
+docs/05-tech-stack/TECH_STACK.md linguist-generated=true
+docs/01-product/planning/INDEX.md linguist-generated=true
+docs/06-specs-contracts/INDEX.md linguist-generated=true
