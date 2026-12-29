@@ -1,4 +1,4 @@
-# SampleEmbededAIAgent — Spec-Driven Development (SDD v1.0) Master Template
+# Spec-Driven Development (SDD v1.0) Master Template
 
 A **production-grade, agent-portable, 0 → 100 Spec-Driven Development (SDD)** repository template built for **senior engineers and any AI coding agent** (Claude Code, Antigravity, GitHub Copilot, Cursor, Codex, OpenCode, and more).
 
