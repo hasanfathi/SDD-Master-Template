@@ -78,6 +78,7 @@ python3 scripts/sdd.py dod <level> [ID]
 - [ ] Structured logs/metrics/traces updated if runtime behavior changed.
 - [ ] Relevant `AC-*` statuses updated honestly.
 - [ ] `dod_verified: true`, `blockers: []`, all `depends_on` are `done`, and `updated_at` refreshed. *(Auto-enforced by `sdd.py validate`)*
+- [ ] Per-change sync loop completed (`sdd.py impact` checked, related `.md`/plans/specs and `state/` updated via `checkpoint`).
 - [ ] `python3 scripts/sdd.py sync && python3 scripts/sdd.py validate` and test suite pass.
 
 ---
@@ -121,7 +122,7 @@ python3 scripts/sdd.py dod <level> [ID]
 - [ ] CI green: lint, types, tests, security/secret scans, `sdd.py validate`, `sdd.py sync --check`.
 - [ ] Diff reviewed for readability, minimalism, pattern fidelity, and spec drift.
 - [ ] Migration/rollback impact documented.
-- [ ] Handoff state (`state/HANDOFF.md`, `state/project_state.json`, `state/SESSION_LOG.md`) updated via `checkpoint` if milestone changed.
+- [ ] Per-change sync loop completed (`sdd.py impact`, related `.md` files, `work/*.json`, `state/HANDOFF.md`, `state/project_state.json`, `state/SESSION_LOG.md`, and `checkpoint`).
 
 ---
 

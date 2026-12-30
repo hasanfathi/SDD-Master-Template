@@ -45,7 +45,8 @@
         { "id": "DOD-TK-06", "text": "Security checked (validation, AuthZ, zero secrets/PII in code/logs)", "enforcement": "manual" },
         { "id": "DOD-TK-07", "text": "Errors follow ERROR_TAXONOMY.md; observability updated if runtime changed", "enforcement": "manual" },
         { "id": "DOD-TK-08", "text": "dod_verified=true and updated_at refreshed in work/tasks.json", "enforcement": "auto" },
-        { "id": "DOD-TK-09", "text": "make verify (sync + validate + sync --check + tests) passes", "enforcement": "auto" }
+        { "id": "DOD-TK-09", "text": "make verify (sync + validate + sync --check + tests) passes", "enforcement": "auto" },
+        { "id": "DOD-TK-10", "text": "Per-change sync done: sdd.py impact checked, related .md/plans/specs and state/ updated via checkpoint", "enforcement": "manual" }
       ]
     },
     "spec": {
@@ -87,7 +88,8 @@
         { "id": "DOD-PR-02", "text": "CI green (lint, types, tests, security, validate, sync --check)", "enforcement": "auto" },
         { "id": "DOD-PR-03", "text": "Reviewed for minimalism, pattern fidelity, and zero spec drift", "enforcement": "manual" },
         { "id": "DOD-PR-04", "text": "Migration and rollback impact documented", "enforcement": "manual" },
-        { "id": "DOD-PR-05", "text": "Session handoff state checkpointed if milestone changed", "enforcement": "manual" }
+        { "id": "DOD-PR-05", "text": "Session handoff state checkpointed if milestone changed", "enforcement": "manual" },
+        { "id": "DOD-PR-06", "text": "Per-change sync loop completed (sdd.py impact, related .md files, work/*.json, and all 6 auto-generated docs)", "enforcement": "auto" }
       ]
     },
     "release": {

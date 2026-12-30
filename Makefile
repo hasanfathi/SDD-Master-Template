@@ -1,4 +1,4 @@
-.PHONY: resume status next trace doctor workflow validate strict sync check test verify
+.PHONY: resume status next trace impact doctor workflow validate strict sync check test verify
 
 resume:
 	python3 scripts/sdd.py resume
@@ -11,6 +11,9 @@ next:
 
 trace:
 	python3 scripts/sdd.py trace
+
+impact:
+	python3 scripts/sdd.py impact
 
 workflow:
 	python3 scripts/sdd.py workflow

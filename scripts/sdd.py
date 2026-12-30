@@ -11,6 +11,7 @@ import argparse
 import datetime as dt
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
@@ -975,6 +976,123 @@ def cmd_find(root: Path, query: str, limit: int = 25) -> int:
     return 0
 
 
+IMPACT_RULES: List[Tuple[Tuple[str, ...], str, List[str]]] = [
+    (
+        ("docs/01-product/PRD", "docs/01-product/REQUIREMENTS", "docs/01-product/RISK_REGISTER", "docs/01-product/DECISIONS_QUEUE"),
+        "Product scope / requirements / risks",
+        ["work/epics.json", "work/stories.json", "TRACEABILITY.md"],
+    ),
+    (
+        ("docs/01-product/planning/",),
+        "Plans, detailed user stories, or scenarios",
+        ["work/stories.json (detail_doc/scenario_refs)", "work/tasks.json", "docs/01-product/planning/INDEX.md"],
+    ),
+    (
+        ("docs/02-architecture/", "docs/03-patterns-principles/", "docs/04-adr/"),
+        "Architecture / patterns / decisions",
+        ["docs/04-adr/README.md", "docs/05-tech-stack/tech_stack.json", "docs/06-specs-contracts/"],
+    ),
+    (
+        ("docs/05-tech-stack/",),
+        "Tech stack or dependencies",
+        ["docs/04-adr/ (backing ADR-*)", "docs/05-tech-stack/TECH_STACK.md"],
+    ),
+    (
+        ("docs/06-specs-contracts/",),
+        "Specs or API/event/DB contracts",
+        ["docs/06-specs-contracts/INDEX.md", "work/stories.json", "work/tasks.json", "TRACEABILITY.md"],
+    ),
+    (
+        ("src/",),
+        "Application source code (backend/frontend/shared)",
+        ["docs/06-specs-contracts/specs/", "work/tasks.json", "work/stories.json (AC-*)", "docs/08-testing-quality/TEST_MATRIX.md"],
+    ),
+    (
+        ("docs/07-security-compliance/",),
+        "Security, auth, secrets, or privacy",
+        ["docs/07-security-compliance/THREAT_MODEL_STRIDE.md", "work/tasks.json"],
+    ),
+    (
+        ("docs/09-delivery-cicd/", "docs/10-operations-sre/", ".github/workflows/"),
+        "CI/CD, IaC, SRE, runbooks, or FinOps",
+        ["docs/10-operations-sre/PRODUCTION_READINESS_CHECKLIST.md", "work/tasks.json"],
+    ),
+    (
+        ("scripts/sdd.py", "AGENTS.md", "CLAUDE.md", ".cursor/", ".github/copilot-instructions.md", "docs/00-governance/", "Makefile"),
+        "SDD tooling / CLI / rules / governance",
+        ["README.md", "docs/README.md", "docs/08-testing-quality/TEST_MATRIX.md", "CHANGELOG.md", "tests/test_sdd.py"],
+    ),
+]
+
+
+def detect_changed_files(root: Path) -> List[str]:
+    if not (root / ".git").exists():
+        return []
+    try:
+        proc = subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=str(root),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError:
+        return []
+    if proc.returncode != 0:
+        return []
+    files: List[str] = []
+    for line in proc.stdout.splitlines():
+        if len(line) < 4:
+            continue
+        entry = line[3:].strip()
+        if " -> " in entry:
+            entry = entry.split(" -> ", 1)[1].strip()
+        files.append(entry)
+    return sorted(set(files))
+
+
+def cmd_impact(root: Path, paths: Optional[List[str]] = None) -> int:
+    changed = sorted(set(paths)) if paths else detect_changed_files(root)
+    print("=== SDD PER-CHANGE IMPACT AUDIT ===")
+    if not changed:
+        print("No uncommitted changes detected (pass file paths explicitly to preview impact).")
+        drifted = sync_repo(root, check_only=True) if not validate_repo(root) else []
+        print(f"Auto-generated docs: {'up to date' if not drifted else 'DRIFTED -> ' + ', '.join(drifted)}")
+        return 0
+
+    print(f"Changed files ({len(changed)}):")
+    for rel in changed[:30]:
+        print(f"  - {rel}")
+    if len(changed) > 30:
+        print(f"  ... ({len(changed) - 30} more)")
+
+    matched_categories: List[Tuple[str, List[str]]] = []
+    for prefixes, label, targets in IMPACT_RULES:
+        if any(rel.startswith(p) for rel in changed for p in prefixes):
+            matched_categories.append((label, targets))
+
+    if matched_categories:
+        print("\nRelated Files To Update / Verify (per AGENTS.md §4):")
+        for label, targets in matched_categories:
+            print(f"  - {label}:")
+            for target in targets:
+                print(f"      -> {target}")
+
+    changed_set = set(changed)
+    work_touched = any(p.startswith("work/") for p in changed_set)
+    handoff_touched = "state/HANDOFF.md" in changed_set
+    state_touched = "state/project_state.json" in changed_set
+    log_touched = "state/SESSION_LOG.md" in changed_set
+    drifted = sync_repo(root, check_only=True) if not validate_repo(root) else ["(validation errors)"]
+
+    print("\nMandatory Per-Change Sync Checklist:")
+    print(f"  [{'OK  ' if work_touched else 'TODO'}] work/*.json updated (add/update US-*, AC-*, TASK-* statuses)")
+    print(f"  [{'OK  ' if handoff_touched else 'TODO'}] state/HANDOFF.md updated")
+    print(f"  [{'OK  ' if state_touched and log_touched else 'TODO'}] state/project_state.json & SESSION_LOG.md checkpointed (run sdd.py checkpoint)")
+    print(f"  [{'OK  ' if not drifted else 'TODO'}] Auto-generated .md files synced ({', '.join(drifted) or 'all 6 up to date'})")
+    return 0
+
+
 def cmd_trace(root: Path) -> int:
     data = load_repo(root)
     tr = analyze_traceability(data)
@@ -1623,6 +1741,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("trace", help="Report bidirectional traceability coverage and gaps")
     sub.add_parser("doctor", help="Run full SDD environment health self-check")
 
+    imp_p = sub.add_parser("impact", help="Audit changed files and list every related .json/.md file to update")
+    imp_p.add_argument("paths", nargs="*", help="Optional explicit file paths (defaults to git status changes)")
+
     find_p = sub.add_parser("find", help="Search docs, specs, work items, ADRs, and code by keyword or ID")
     find_p.add_argument("query", help="Keyword or ID (e.g., rollback, TASK-006, STRIDE)")
 
@@ -1701,6 +1822,8 @@ def main(argv: Optional[List[str]] = None, root: Optional[Path] = None) -> int:
         return cmd_next(repo_root)
     if args.command == "trace":
         return cmd_trace(repo_root)
+    if args.command == "impact":
+        return cmd_impact(repo_root, args.paths)
     if args.command == "find":
         return cmd_find(repo_root, args.query)
     if args.command == "context":

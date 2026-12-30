@@ -224,6 +224,43 @@
       ]
     },
     {
+      "id": "US-016",
+      "epic_id": "EPIC-001",
+      "title": "Mandatory Per-Change Synchronization Loop Across Every Prompt",
+      "status": "done",
+      "priority": "P0",
+      "estimate": 3,
+      "statement": "As a Senior Software Engineer using multiple AI coding agents, I want every prompt that makes any change to uniformly update project info, work items, planning docs, and all related Markdown files so that the repository never drifts regardless of which agent or prompt made the change.",
+      "spec_refs": ["AGENTS.md", "docs/00-governance/AGENT_PROTOCOL.md"],
+      "adr_refs": ["ADR-0001", "ADR-0002"],
+      "acceptance_criteria": [
+        {
+          "id": "AC-016-01",
+          "given": "AGENTS.md and tool-specific adapters",
+          "when": "Any AI agent receives a prompt that results in repository changes",
+          "then": "It is explicitly instructed to execute the Mandatory Per-Change Synchronization Loop and follow the Change-Type to Related-Files Impact Matrix before replying.",
+          "status": "pass",
+          "test_ref": "tests/test_sdd.py"
+        },
+        {
+          "id": "AC-016-02",
+          "given": "AGENT_PROTOCOL.md, WF-02, and DoD checklists",
+          "when": "A change is audited for completion",
+          "then": "Per-change synchronization of project info, tasks/plans/specs, handoff state, and auto-generated .md files is enforced as a DoD requirement.",
+          "status": "pass",
+          "test_ref": "tests/test_sdd.py"
+        },
+        {
+          "id": "AC-016-03",
+          "given": "scripts/sdd.py CLI",
+          "when": "python3 scripts/sdd.py impact runs (with git changes or explicit paths)",
+          "then": "It deterministically maps changed files to every related .json and .md file that must be updated or reviewed, checks state/doc sync status, and passes unit tests.",
+          "status": "pass",
+          "test_ref": "tests/test_sdd.py"
+        }
+      ]
+    },
+    {
       "id": "US-004",
       "epic_id": "EPIC-002",
       "title": "Define Product Vision, Scope, Personas & Measurable KPIs",

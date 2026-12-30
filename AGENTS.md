@@ -64,16 +64,41 @@ Do **not** ask the user to re-explain repository status if it is already capture
 - For `TASK-*` items, `"status": "done"` requires `"dod_verified": true`, zero open blockers, all `depends_on` tasks done, and valid `spec_refs` / `adr_refs`.
 - Waived `AC-*` items require explicit `"waiver_reason"` and `"waived_by"`.
 
-## 4. Mandatory Session End / Handoff Protocol
+## 4. Mandatory Per-Change Synchronization Loop (EVERY Prompt That Makes Changes)
 
-Before ending your turn when meaningful work was performed (or switching agents/machines):
+For **every single prompt/turn that adds, modifies, or deletes ANY file**, **every** AI agent must execute the **exact same** synchronization loop before finishing its reply — never skip it for "small" changes:
 
-1. Audit DoD (`python3 scripts/sdd.py dod task <ID>`) and update task/AC/story statuses in `work/*.json` honestly.
-2. Update `state/HANDOFF.md` so the next agent can resume in under 30 seconds with zero guesswork.
-3. Run atomic checkpoint & full verification:
+1. **Track or Update Work Items (`work/*.json`):**
+   - New feature/change/fix/enhancement → add or update the matching `US-*`, `AC-*`, and `TASK-*` (and `EPIC-*` / `PH-*` if scope changed) with honest statuses and timestamps.
+   - Completed task → audit DoD (`python3 scripts/sdd.py dod task <ID>`) and mark `done` with `"dod_verified": true` only after verification passes.
+2. **Run Impact Audit & Update ALL Related `.md` / `.json` Files:**
    ```bash
-   python3 scripts/sdd.py checkpoint --agent "<agent-name>" --summary "<concise summary>"
+   python3 scripts/sdd.py impact
+   ```
+   Follow the matrix below to update every affected canonical file:
+
+| If Your Prompt Changed... | You MUST Also Update / Verify |
+| :--- | :--- |
+| **Product scope / requirements / risks** | `docs/01-product/PRD_TEMPLATE.md`, `REQUIREMENTS.md`, `RISK_REGISTER.md`, `DECISIONS_QUEUE.md`, `work/epics.json`, `work/stories.json` |
+| **Plans, user stories, or scenarios** | `docs/01-product/planning/` (`plans/`, `stories/`, `scenarios/`), `work/stories.json` (`detail_doc`, `scenario_refs`), `work/tasks.json` |
+| **Architecture / patterns / decisions** | `docs/02-architecture/`, `docs/03-patterns-principles/`, `docs/04-adr/` (`ADR-*`), `docs/05-tech-stack/tech_stack.json` |
+| **Specs or API/event/DB contracts** | `docs/06-specs-contracts/specs/`, `contracts/`, `ERROR_TAXONOMY.md`, linked `work/stories.json` & `work/tasks.json` |
+| **Tech stack or dependencies** | `docs/05-tech-stack/tech_stack.json` + backing `ADR-*` in `docs/04-adr/` |
+| **Backend / Frontend / Shared code (`src/`)** | Matching `SPEC-*`, `work/tasks.json`, `work/stories.json` (`AC-*`), `docs/08-testing-quality/TEST_MATRIX.md` |
+| **Security, auth, secrets, or privacy** | `docs/07-security-compliance/` (`THREAT_MODEL_STRIDE.md`, `AUTHN_AUTHZ_AND_SECRETS.md`, `PRIVACY_AND_COMPLIANCE.md`) |
+| **CI/CD, IaC, SRE, runbooks, or costs** | `docs/09-delivery-cicd/`, `docs/10-operations-sre/` (`RB-*`, `SLOS_*`, `FINOPS_*`, `PRODUCTION_READINESS_CHECKLIST.md`) |
+| **SDD tooling / CLI / rules / repo layout** | `README.md`, `docs/README.md`, `docs/08-testing-quality/TEST_MATRIX.md`, `CHANGELOG.md`, `tests/test_sdd.py` |
+
+3. **Update Live Project Info (`state/`):**
+   - Update `state/HANDOFF.md` with what changed, exact stopping point, touched files, open blockers, and next concrete actions.
+   - Run atomic checkpoint (updates `state/project_state.json`, prepends `state/SESSION_LOG.md`, and regenerates all 6 auto-generated `.md` files: `STATUS.md`, `TRACEABILITY.md`, `docs/04-adr/README.md`, `docs/05-tech-stack/TECH_STACK.md`, `docs/01-product/planning/INDEX.md`, `docs/06-specs-contracts/INDEX.md`):
+     ```bash
+     python3 scripts/sdd.py checkpoint --agent "<agent-name>" --summary "<concise summary>"
+     ```
+4. **Verify Before Replying:**
+   ```bash
    make verify
    ```
+   Confirm `validate`, `sync --check`, and tests all exit `0`. Report any skipped check or blocker honestly.
 
 Detailed protocol: [docs/00-governance/AGENT_PROTOCOL.md](docs/00-governance/AGENT_PROTOCOL.md).

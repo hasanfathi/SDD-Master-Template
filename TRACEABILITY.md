@@ -6,8 +6,8 @@
 | Metric | Coverage |
 | :--- | :--- |
 | **`REQ-*` mapped to `EPIC-*`** | `[----------------] 0% (0/7)` |
-| **`AC-*` covered by `TASK-*`** | `[################] 100% (36/36)` |
-| **`AC-*` linked to `test_ref`** | `[########--------] 47% (17/36)` |
+| **`AC-*` covered by `TASK-*`** | `[################] 100% (39/39)` |
+| **`AC-*` linked to `test_ref`** | `[########--------] 51% (20/39)` |
 
 ## Story → Dossier / Scenarios / ACs / Tasks / Tests
 | Story | Status | Detail Doc | Scenarios | ACs | Tasks | ACs w/ Test |
@@ -18,6 +18,7 @@
 | `US-013` | `DONE` | — | — | 3 | `TASK-016`, `TASK-017` | 3/3 |
 | `US-014` | `DONE` | — | — | 3 | `TASK-018`, `TASK-019` | 3/3 |
 | `US-015` | `DONE` | — | — | 3 | `TASK-020`, `TASK-021`, `TASK-022` | 3/3 |
+| `US-016` | `DONE` | — | — | 3 | `TASK-023`, `TASK-024` | 3/3 |
 | `US-004` | `IN PROGRESS` | — | — | 2 | `TASK-006` | 0/2 |
 | `US-005` | `TODO` | — | — | 2 | `TASK-007` | 0/2 |
 | `US-006` | `TODO` | — | — | 2 | `TASK-008`, `TASK-009` | 0/2 |

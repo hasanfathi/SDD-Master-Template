@@ -285,6 +285,19 @@ class TestSDDTooling(unittest.TestCase):
             rc_miss = sdd.cmd_find(self.repo, missing)
         self.assertEqual(rc_miss, 1)
 
+    def test_impact_command_maps_changed_files_to_related_docs(self) -> None:
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = sdd.cmd_impact(self.repo, ["src/backend/app.py", "docs/04-adr/ADR-0001-adopt-sdd-and-agent-portability.md"])
+        self.assertEqual(rc, 0)
+        out = buf.getvalue()
+        self.assertIn("SDD PER-CHANGE IMPACT AUDIT", out)
+        self.assertIn("TEST_MATRIX.md", out)
+        self.assertIn("tech_stack.json", out)
+        self.assertIn("state/HANDOFF.md", out)
+        self.assertIn("DOD-TK-10", (self.repo / "docs" / "00-governance" / "dod_checklist.json").read_text(encoding="utf-8"))
+        self.assertIn("Mandatory Per-Change Synchronization Loop", (self.repo / "AGENTS.md").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

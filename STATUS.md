@@ -6,17 +6,17 @@
 - **Stage:** `bootstrap`
 - **Active Packs:** _none_
 - **Active Focus:** `PH-02` (Gate `G0`) → `EPIC-002` → `US-004` → `TASK-006`
-- **Focus Note:** SDD v1.0 master template complete (PH-01 DONE). Run 'sdd.py init' to launch any project.
-- **Last Updated By:** Antigravity (Gemini Helium High) (`2026-12-29T20:47:42+03:30`)
+- **Focus Note:** SDD v1.0 template complete (PH-01 DONE) with mandatory per-change sync & 'sdd.py impact'.
+- **Last Updated By:** Antigravity (Gemini Helium High) (`2026-12-30T10:41:15+03:30`)
 
 ## Overall Progress
 | Level | Progress |
 | :--- | :--- |
 | **Phases** | `[##--------------] 11% (1/9)` |
 | **Epics** | `[##--------------] 11% (1/9)` |
-| **User Stories** | `[######----------] 40% (6/15)` |
-| **Acceptance Criteria** | `[########--------] 50% (18/36)` |
-| **Tasks** | `[#########-------] 55% (12/22)` |
+| **User Stories** | `[#######---------] 44% (7/16)` |
+| **Acceptance Criteria** | `[#########-------] 54% (21/39)` |
+| **Tasks** | `[#########-------] 58% (14/24)` |
 
 ## Open Blockers
 | ID | Severity | Owner | Title | Unblock Action |
@@ -77,6 +77,12 @@
   - Task `TASK-020` [`DONE`] (P0, `platform-lead`): Add src/backend, src/frontend, src/shared and docs/06-specs-contracts/specs area folders with guides · deps: TASK-019 · DoD✓
   - Task `TASK-021` [`DONE`] (P0, `platform-lead`): Add hygiene files, DECISIONS_QUEUE, FinOps guide, starter contracts, and 4 optional domain packs · deps: TASK-020 · DoD✓
   - Task `TASK-022` [`DONE`] (P0, `platform-lead`): Extend sdd.py with context, trace, start, complete, block, init, specs INDEX, anti-rot/secret checks, and tests · deps: TASK-021 · DoD✓
+- **`US-016`** Mandatory Per-Change Synchronization Loop Across Every Prompt — `DONE` · ACs `3/3` · Est `3`
+  - AC `AC-016-01` [`PASS`]: Given AGENTS.md and tool-specific adapters; when Any AI agent receives a prompt that results in repository changes; then It is explicitly instructed to execute the Mandatory Per-Change Synchronization Loop and follow the Change-Type to Related-Files Impact Matrix before replying.
+  - AC `AC-016-02` [`PASS`]: Given AGENT_PROTOCOL.md, WF-02, and DoD checklists; when A change is audited for completion; then Per-change synchronization of project info, tasks/plans/specs, handoff state, and auto-generated .md files is enforced as a DoD requirement.
+  - AC `AC-016-03` [`PASS`]: Given scripts/sdd.py CLI; when python3 scripts/sdd.py impact runs (with git changes or explicit paths); then It deterministically maps changed files to every related .json and .md file that must be updated or reviewed, checks state/doc sync status, and passes unit tests.
+  - Task `TASK-023` [`DONE`] (P0, `platform-lead`): Add Mandatory Per-Change Sync Loop and Impact Matrix to AGENTS.md, adapters, protocol, WF-02, and DoD · deps: TASK-022 · DoD✓
+  - Task `TASK-024` [`DONE`] (P0, `platform-lead`): Add sdd.py impact command, Makefile target, README docs, TEST_MATRIX entry, and unit tests · deps: TASK-023 · DoD✓
 
 ### PH-02 (G0) — Discovery & Product Framing [`IN PROGRESS`]
 

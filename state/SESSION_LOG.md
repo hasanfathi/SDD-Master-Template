@@ -4,6 +4,11 @@ Append-only ledger of engineering sessions across AI agents (Claude, Antigravity
 
 ---
 
+## 2026-12-30T10:41:15+03:30 — Antigravity (Gemini Helium High)
+- **Phase / Task:** `PH-02` / `EPIC-002` / `TASK-006`
+- **Summary:** Completed US-016 (TASK-023, TASK-024): added Mandatory Per-Change Synchronization Loop & Change-Type Impact Matrix across AGENTS.md, tool adapters, AGENT_PROTOCOL, WF-02, and DoD (DOD-TK-10/DOD-PR-06), plus 'sdd.py impact' (make impact) and 16 passing tests.
+- **Focus:** SDD v1.0 template complete (PH-01 DONE) with mandatory per-change sync & 'sdd.py impact'.
+
 ## 2026-12-29T20:47:42+03:30 — Antigravity (Gemini Helium High)
 - **Phase / Task:** `PH-02` / `EPIC-002` / `TASK-006`
 - **Summary:** Wrote comprehensive README.md covering overview, quick start, repo structure, traceability/gates, cross-agent continuity, full CLI reference, 9 workflows, 12-level DoD, domain packs, and CI gates.

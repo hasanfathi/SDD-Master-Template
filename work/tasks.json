@@ -421,6 +421,55 @@
         "Makefile"
       ],
       "updated_at": "2026-12-29T20:30:00+03:30"
+    },
+    {
+      "id": "TASK-023",
+      "story_id": "US-016",
+      "ac_refs": ["AC-016-01", "AC-016-02"],
+      "title": "Add Mandatory Per-Change Sync Loop and Impact Matrix to AGENTS.md, adapters, protocol, WF-02, and DoD",
+      "status": "done",
+      "dod_verified": true,
+      "priority": "P0",
+      "owner": "platform-lead",
+      "spec_refs": ["AGENTS.md", "docs/00-governance/AGENT_PROTOCOL.md"],
+      "adr_refs": ["ADR-0001"],
+      "depends_on": ["TASK-022"],
+      "blockers": [],
+      "files": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        ".github/copilot-instructions.md",
+        ".cursor/rules/sdd.mdc",
+        "docs/00-governance/AGENT_PROTOCOL.md",
+        "docs/00-governance/workflows/02-session-resume-and-handoff.md",
+        "docs/00-governance/DEFINITION_OF_READY_DONE.md",
+        "docs/00-governance/dod_checklist.json"
+      ],
+      "updated_at": "2026-12-30T10:42:00+03:30"
+    },
+    {
+      "id": "TASK-024",
+      "story_id": "US-016",
+      "ac_refs": ["AC-016-03"],
+      "title": "Add sdd.py impact command, Makefile target, README docs, TEST_MATRIX entry, and unit tests",
+      "status": "done",
+      "dod_verified": true,
+      "priority": "P0",
+      "owner": "platform-lead",
+      "spec_refs": ["AGENTS.md", "docs/00-governance/AGENT_PROTOCOL.md"],
+      "adr_refs": ["ADR-0002"],
+      "depends_on": ["TASK-023"],
+      "blockers": [],
+      "files": [
+        "scripts/sdd.py",
+        "Makefile",
+        "README.md",
+        "docs/README.md",
+        "docs/08-testing-quality/TEST_MATRIX.md",
+        "CHANGELOG.md",
+        "tests/test_sdd.py"
+      ],
+      "updated_at": "2026-12-30T10:42:00+03:30"
     }
   ]
 }

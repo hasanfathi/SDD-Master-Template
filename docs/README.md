@@ -24,6 +24,7 @@ Fast navigation hub for every specification, decision, standard, plan, workflow,
 | Opt into domain rules (AI, SaaS, Edge, Data/ML) | [packs/README.md](packs/README.md) | `sdd.py init --packs ...` |
 | Inspect JSON schemas for `work/` & `tech_stack.json` | [schemas/README.md](schemas/README.md) | — |
 | Search across **everything** by keyword or ID | — | `python3 scripts/sdd.py find "<query>"` |
+| Check which `.md`/`.json` files must update after any edit | [../AGENTS.md](../AGENTS.md) | `python3 scripts/sdd.py impact` |
 
 ## Folder Map (Ordered 0 → 100 Production Lifecycle)
 | Folder | Gate | Purpose |

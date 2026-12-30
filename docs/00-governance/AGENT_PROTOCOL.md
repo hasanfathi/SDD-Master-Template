@@ -29,16 +29,21 @@ This protocol makes the repository **100% portable across AI agents** (Claude Co
 2. Update `AC-*` statuses in `work/stories.json` truthfully (`pass`, `fail`, `in_progress`, or `waived` with reason).
 3. Update `TASK-*` status in `work/tasks.json` (`done` only if verified; otherwise `in_progress` or `blocked`).
 
-## 5. Checkpoint & Handoff (Before Stopping or Switching Agents)
-1. Rewrite `state/HANDOFF.md` with:
+## 5. Mandatory Per-Change Sync & Handoff (After EVERY Prompt That Makes Changes)
+Do **not** wait until the end of the day or week — execute this loop on **every** prompt that modifies the repository (code, plans, tasks, specs, ADRs, or docs):
+
+1. Run `python3 scripts/sdd.py impact` to list every related `.json` and `.md` file impacted by your changes.
+2. Update `work/*.json` (add/update `US-*`, `AC-*`, `TASK-*` honestly; `dod_verified: true` only when verified).
+3. Update every impacted canonical `.md` file (plans, dossiers, scenarios, specs, ADRs, tech registry, `TEST_MATRIX.md`, `CHANGELOG.md`, `README.md`, etc. per `AGENTS.md` §4 matrix).
+4. Rewrite `state/HANDOFF.md` with:
    - What was just completed (with key file paths)
    - Current exact stopping point & failing/skipped checks (if any)
    - Open blockers & decisions needed
    - Next 3 exact concrete actions
-2. Update `state/project_state.json` (`current`, `last_session`, `blockers`, `next_actions`).
-3. Prepend a concise entry to `state/SESSION_LOG.md`.
-4. Run:
+5. Run atomic checkpoint & full verification:
    ```bash
-   python3 scripts/sdd.py sync && python3 scripts/sdd.py validate
+   python3 scripts/sdd.py checkpoint --agent "<agent-name>" --summary "<concise summary>"
+   make verify
    ```
-5. Commit (or remind the user to commit) so the next agent cloning the repo starts cleanly from the latest state.
+   This updates `state/project_state.json`, prepends `state/SESSION_LOG.md`, regenerates all 6 auto-generated `.md` files (`STATUS.md`, `TRACEABILITY.md`, `docs/04-adr/README.md`, `docs/05-tech-stack/TECH_STACK.md`, `docs/01-product/planning/INDEX.md`, `docs/06-specs-contracts/INDEX.md`), validates, checks drift, and runs unit tests.
+6. Commit (or remind the user to commit) so the next agent cloning the repo starts cleanly from the latest state.

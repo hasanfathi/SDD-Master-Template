@@ -72,11 +72,13 @@ python3 scripts/sdd.py next                # Highest-priority unblocked task
 python3 scripts/sdd.py context TASK-006    # Minimal, focused AI context bundle for that task
 ```
 
-### C. Hand Off Cleanly at End of Session
+### C. Every Prompt That Makes Any Change (Mandatory Sync Loop)
 ```bash
+python3 scripts/sdd.py impact              # Lists every related .json/.md file to update
 python3 scripts/sdd.py checkpoint --agent "Claude Code" --summary "Completed auth spec & contract"
 make verify                                # Runs sync + validate + sync --check + unit tests
 ```
+See [`AGENTS.md`](AGENTS.md) §4 for the full Change-Type → Related-Files Impact Matrix enforced across every AI agent.
 
 ---
 
@@ -197,6 +199,7 @@ Every command works via `python3 scripts/sdd.py <cmd>` (most also have `Makefile
 | `trace` | `make trace` | Bidirectional coverage & orphan check (`REQ → EPIC`, `AC → TASK`, `AC → TEST`) |
 | `find "<query>"` | — | Instant repo-wide search across filenames, docs, specs, ADRs, state & work items |
 | `context <TASK-ID>` | — | Minimal, focused AI context pack for a single task |
+| `impact [paths...]` | `make impact` | Audits changed files and prints every related `.json`/`.md` file to sync |
 
 ### Work Lifecycle & Handoff
 | Command | Description |
@@ -221,7 +224,7 @@ Every command works via `python3 scripts/sdd.py <cmd>` (most also have `Makefile
 | `doctor` | `make doctor` | Full environment health check (files, dirs, workflows, errors, warnings, drift) |
 | `validate [--strict]` | `make validate` / `make strict` | Validates IDs, refs, cycles, waivers, `dod_verified` (`--strict` fails on warnings) |
 | `sync [--check]` | `make sync` / `make check` | Regenerates or drift-checks all 6 auto-generated Markdown files |
-| `python3 -m unittest discover -s tests -q` | `make test` | Runs SDD tooling unit tests (`15` tests) |
+| `python3 -m unittest discover -s tests -q` | `make test` | Runs SDD tooling unit tests (`16` tests) |
 | — | `make verify` | Full local verification: `sync` + `validate` + `sync --check` + `test` |
 
 ---

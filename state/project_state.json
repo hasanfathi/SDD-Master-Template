@@ -13,12 +13,12 @@
     "epic_id": "EPIC-002",
     "story_id": "US-004",
     "task_id": "TASK-006",
-    "focus": "SDD v1.0 master template complete (PH-01 DONE). Run 'sdd.py init' to launch any project."
+    "focus": "SDD v1.0 template complete (PH-01 DONE) with mandatory per-change sync & 'sdd.py impact'."
   },
   "last_session": {
-    "timestamp": "2026-12-29T20:47:42+03:30",
+    "timestamp": "2026-12-30T10:41:15+03:30",
     "agent": "Antigravity (Gemini Helium High)",
-    "summary": "Wrote comprehensive README.md covering overview, quick start, repo structure, traceability/gates, cross-agent continuity, full CLI reference, 9 workflows, 12-level DoD, domain packs, and CI gates.",
+    "summary": "Completed US-016 (TASK-023, TASK-024): added Mandatory Per-Change Synchronization Loop & Change-Type Impact Matrix across AGENTS.md, tool adapters, AGENT_PROTOCOL, WF-02, and DoD (DOD-TK-10/DOD-PR-06), plus 'sdd.py impact' (make impact) and 16 passing tests.",
     "verification": "python3 scripts/sdd.py sync && python3 scripts/sdd.py validate"
   },
   "blockers": [
